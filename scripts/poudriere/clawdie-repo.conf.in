@@ -1,0 +1,18 @@
+# First-party Clawdie package repo. Install on clients (ISO build root and
+# deployed jails) as /usr/local/etc/pkg/repos/clawdie.conf, after substituting
+# __PKG_URL__ and shipping the public key to __PUBKEY_PATH__.
+#
+#   sed "s#__PKG_URL__#https://pkg.clawdie.si/#" clawdie-repo.conf.in > clawdie.conf
+#   install -m 0444 clawdie-pkg.pub __PUBKEY_PATH__   # from poudriere-setup.sh
+#
+# For first-party-only (paid) tenants, also set the stock FreeBSD repo to a
+# lower priority (or disabled) so resolution prefers signed Clawdie packages.
+
+clawdie: {
+    url: "__PKG_URL__",
+    mirror_type: "none",
+    signature_type: "pubkey",
+    pubkey: "__PUBKEY_PATH__",
+    priority: 100,
+    enabled: yes
+}

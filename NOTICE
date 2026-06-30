@@ -1,0 +1,36 @@
+# Third-Party Notices
+
+clawdie-iso is licensed under BSD-3-Clause (see LICENSE). This repository
+documents how a FreeBSD live image is built; it does not itself bundle the
+components below. A built and distributed **image** redistributes third-party
+software under those components' own licenses, and whoever builds/distributes
+an image is responsible for including those licenses with it.
+
+## FreeBSD Base System
+
+The image is built on the FreeBSD base system, licensed under the 2-Clause BSD
+License ("Simplified BSD" / "FreeBSD License").
+
+## Installed Packages (pkg)
+
+The image installs FreeBSD `pkg` packages, each under its own license — a mix
+of BSD, MIT, Apache-2.0, ISC, MPL, and (for some) GPL/LGPL. A distributed image
+must carry those packages' license texts (FreeBSD packages ship their licenses
+under `/usr/local/share/licenses/`).
+
+## Clawdie Components
+
+- Colibri and the Clawdie service — BSD-3-Clause.
+- hermes-bsd (clean-room FreeBSD layer for the Hermes agent) — MIT.
+
+## SPDX License Identifiers
+
+| Component        | SPDX Identifier      |
+| ---------------- | -------------------- |
+| clawdie-iso      | BSD-3-Clause         |
+| Colibri          | BSD-3-Clause         |
+| Hermes-BSD       | MIT                  |
+| FreeBSD (base)   | BSD-2-Clause         |
+| Installed pkgs   | (various, per pkg)   |
+
+Each component's own license governs that component.
